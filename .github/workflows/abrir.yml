@@ -10,15 +10,15 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: |
-        set -e
-        test "$(ls jogo-*.zip | wc -l)" -eq 8
-        for z in jogo-*.zip; do unzip -q -o "$z"; done
-        rm jogo-*.zip
-        n=$(find . -type f -not -path './.git/*' -not -path './.github/*' | wc -l)
-        echo "arquivos: $n"
-        test "$n" -eq 603
-        git config user.name github-actions
-        git config user.email github-actions@users.noreply.github.com
-        git add -A
-        git commit -qm "Jogo completo"
-        git push
+          set -e
+          test "$(ls jogo-*.zip | wc -l)" -eq 8
+          for z in jogo-*.zip; do unzip -q -o "$z"; done
+          rm jogo-*.zip
+          n=$(find . -type f -not -path './.git/*' -not -path './.github/*' | wc -l)
+          echo "arquivos: $n"
+          test "$n" -eq 603
+          git config user.name github-actions
+          git config user.email github-actions@users.noreply.github.com
+          git add -A
+          git commit -qm "Jogo completo"
+          git push
